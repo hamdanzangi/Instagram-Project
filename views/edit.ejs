@@ -1,0 +1,6 @@
+<h2>Edit Your Post</h2>
+<form method="POST" action="/posts/<%= post.id %>?_method=PATCH">
+    <p>Username: @<%= post.username %></p>
+    <textarea name="content"><%= post.content %></textarea><br>
+    <button>Update Post</button>
+</form>

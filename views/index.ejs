@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Instagram</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav>
+        <h1>Instagram</h1>
+        <a href="/posts/new" class="create-link">New Post</a>
+    </nav>
+
+    <% for(let p of posts) { %>
+        <div class="post-container">
+            <div class="post-header">@<%= p.username %></div>
+            <img src="<%= p.image %>" class="post-img">
+            <div class="post-content">
+                <strong><%= p.username %></strong> <%= p.content %>
+            </div>
+            <div class="post-actions">
+                <a href="/posts/<%= p.id %>/edit">Edit</a>
+                <form method="POST" action="/posts/<%= p.id %>?_method=DELETE">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+        </div>
+    <% } %>
+</body>
+</html>
